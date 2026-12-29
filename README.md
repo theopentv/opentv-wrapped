@@ -23,16 +23,17 @@ The Share button needs HTTPS or localhost, because browsers only allow sharing t
 
 ## What it keeps
 
-Nothing.
+Nothing about you or what you watched. Our copy keeps one number a day: how many Wrappeds were made.
 
 - **Your file** is opened by the page in your browser. It is never sent anywhere.
-- **The titles** in the year it shows (up to 80 shows and 120 films) are sent to the server, one request each, to find posters, lengths and genres. The server asks TMDB and forgets. There is no database, no cache and no log line, and the title travels in the request body, so it doesn't end up in an access log either.
+- **The titles** in the year it shows (up to 80 shows and 120 films) are sent to the server, one request each, to find posters, lengths and genres. The server asks TMDB and forgets. The titles are in no database, no cache and no log line, and the title travels in the request body, so it doesn't end up in an access log either.
 - **The posters** load from TMDB's image server straight into your browser, so TMDB sees those requests.
-- No cookies, no analytics, no local storage. The page's own security policy only lets it talk to its own server and to TMDB's images.
+- **The count:** when your cards appear, the page on wrapped.theopentv.com sends one empty request, and the server adds 1 to that day's number. Nothing else is stored with it: no address, no country, no source app, no titles. Your browser keeps the word `counted` in its local storage so it isn't counted twice; clear it whenever you like. The example isn't counted, and a copy you run yourself never sends this. It's in [`src/count.ts`](src/count.ts), [`worker.mjs`](worker.mjs) and [`count.sql`](count.sql).
+- No cookies, no analytics. The page's own security policy only lets it talk to its own server and to TMDB's images.
 
 Our copy at wrapped.theopentv.com runs on Cloudflare with its logs and its analytics switched off. Like any host, Cloudflare still handles the connection itself. If you'd rather not have that either, run your own.
 
-The whole server is [`server.mjs`](server.mjs) and [`functions/api/wrapped.js`](functions/api/wrapped.js), about 80 lines together.
+The whole server is [`server.mjs`](server.mjs) and [`functions/api/wrapped.js`](functions/api/wrapped.js), about 80 lines together. Ours adds [`worker.mjs`](worker.mjs) for the count.
 
 ## Which file
 

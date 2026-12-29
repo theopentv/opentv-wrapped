@@ -92,3 +92,20 @@ test('Sofa Time: watched, not wanted', () => {
   }));
   const y = yearOf(l.rows, now); assert.equal(l.source, 'sofatime'); assert.equal(y.shows[0].name, 'Dark'); assert.deepEqual(y.films.map((f) => f.name), ['Heat']);
 });
+test('the count: once a browser, only on our own site, nothing in the request', async () => {
+  const { countOnce } = await import('./.test/lib.mjs');
+  const sent = [], kept = new Map(), store = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) }, send = async (...a) => { sent.push(a); return { ok: true }; };
+  await countOnce('localhost', store, send); assert.equal(sent.length, 0);
+  await countOnce('wrapped.theopentv.com', store, async () => ({ ok: false })); assert.equal(kept.size, 0); // not counted, so not remembered
+  await countOnce('wrapped.theopentv.com', store, send); await countOnce('wrapped.theopentv.com', store, send);
+  assert.deepEqual(sent, [['/api/count', { method: 'POST' }]]); assert.deepEqual([...kept], [['counted', '1']]);
+  await countOnce('wrapped.theopentv.com', { getItem() { throw new Error('blocked'); } }, send); assert.equal(sent.length, 1);
+});
+test('the count on the server: a day and a number, and nothing else reaches the database', async () => {
+  const { default: worker } = await import('./worker.mjs');
+  const asked = [], env = { COUNT: { prepare: (sql) => ({ bind: (...v) => ({ run: async () => { asked.push([sql, v]); } }) }) } };
+  const ask = (method) => worker.fetch(new Request('https://wrapped.theopentv.com/api/count', { method, headers: { 'user-agent': 'Someone', 'cf-connecting-ip': '1.2.3.4' }, body: method === 'POST' ? 'Heat' : undefined }), env);
+  assert.equal((await ask('GET')).status, 405); assert.equal(asked.length, 0);
+  const r = await ask('POST'); assert.equal(r.status, 204); assert.equal(asked.length, 1);
+  assert.deepEqual(asked[0][1], [new Date().toISOString().slice(0, 10)]); assert.equal(r.headers.get('set-cookie'), null);
+});

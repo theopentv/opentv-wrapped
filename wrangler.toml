@@ -11,6 +11,12 @@ directory = "site"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
 
+# how many Wrappeds were made, a day and a number (count.sql)
+[[d1_databases]]
+binding = "COUNT"
+database_name = "opentv-wrapped-count"
+database_id = "d51bc71a-ee20-483a-bf97-f1dd34fbd693"
+
 # nothing is logged
 [observability]
 enabled = false

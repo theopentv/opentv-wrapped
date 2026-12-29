@@ -1,3 +1,4 @@
+import { countOnce } from './count';
 import { drawCards, type Card } from './cards';
 import { readExport, TMDB_FROM, Unreadable, type Source } from './read';
 import { recap, yearOf, type Meta, type Year } from './stats';
@@ -57,6 +58,7 @@ async function open(name: string, bytes: Uint8Array, known?: Record<string, Meta
     note = known ? 'This is an example, made from an invented Trakt export.' : got.pictures ? '' : 'We couldn’t load the posters right now, so the hours are estimates.';
     show(0);
     scrollTo(0, 0);
+    if (!known) try { void countOnce(location.hostname, localStorage, (u, o) => fetch(u, o)); } catch { /* storage is switched off: not counted */ }
   } catch (e) {
     say(WHY[e instanceof Unreadable ? e.message : 'unknown'] ?? WHY.unknown!, true);
   }
