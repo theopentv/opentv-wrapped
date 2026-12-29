@@ -1,4 +1,4 @@
-// From the OpenTV app (packages/tvtime-export/src/csv.ts): only what this page uses. https://github.com/mahmoodbashar08/opentv
+// From the OpenTV app (packages/tvtime-export/src/csv.ts): only what this page uses. https://github.com/theopentv/opentv-app
 
 /**
  * The export's CSV dialect: quoted fields with embedded commas and newlines,

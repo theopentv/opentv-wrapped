@@ -1,4 +1,4 @@
-// From the OpenTV app (src/foreign-import.ts): only what this page uses. https://github.com/mahmoodbashar08/opentv
+// From the OpenTV app (src/foreign-import.ts): only what this page uses. https://github.com/theopentv/opentv-app
 import { disambiguatedMovieName, EMOTION_NAMES } from './pure';
 import { ratingFromTen, ratingFromStars } from './star-rating';
 

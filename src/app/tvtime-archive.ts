@@ -1,4 +1,4 @@
-// From the OpenTV app (packages/tvtime-export/src/archive.ts): only what this page uses. https://github.com/mahmoodbashar08/opentv
+// From the OpenTV app (packages/tvtime-export/src/archive.ts): only what this page uses. https://github.com/theopentv/opentv-app
 import { parseCsv } from './tvtime-csv';
 import { strFromU8 } from 'fflate';
 

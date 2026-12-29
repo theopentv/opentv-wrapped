@@ -1,4 +1,4 @@
-// From the OpenTV app (src/star-rating.ts): only what this page uses. https://github.com/mahmoodbashar08/opentv
+// From the OpenTV app (src/star-rating.ts): only what this page uses. https://github.com/theopentv/opentv-app
 
 export const RATING_MAX = 10;
 

@@ -1,4 +1,4 @@
-// From the OpenTV app (packages/tvtime-export/src/read.ts): only what this page uses. https://github.com/mahmoodbashar08/opentv
+// From the OpenTV app (packages/tvtime-export/src/read.ts): only what this page uses. https://github.com/theopentv/opentv-app
 import { Row, ExportReader } from './tvtime-archive';
 
 /**

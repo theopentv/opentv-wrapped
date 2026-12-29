@@ -9,7 +9,7 @@ Your year in TV and film, as cards you can share. Drop in the export from **Trak
 ## Run it yourself
 
 ```bash
-git clone https://github.com/mahmoodbashar08/opentv-wrapped
+git clone https://github.com/theopentv/opentv-wrapped
 cd opentv-wrapped
 docker build -t opentv-wrapped .
 docker run -p 8080:8080 -e TMDB_TOKEN=your_token opentv-wrapped
@@ -56,6 +56,6 @@ The whole server is [`server.mjs`](server.mjs) and [`functions/api/wrapped.js`](
 
 ## Working on it
 
-`npm ci`, `npm run build`, `npm test`. The parsers in `src/app` come from [the OpenTV app](https://github.com/mahmoodbashar08/opentv), so a fix belongs there too. `worker.mjs` and `wrangler.toml` are how wrapped.theopentv.com runs on Cloudflare; you don't need them. The example export in `sample/` is made up.
+`npm ci`, `npm run build`, `npm test`. The parsers in `src/app` come from [the OpenTV app](https://github.com/theopentv/opentv-app), so a fix belongs there too. `worker.mjs` and `wrangler.toml` are how wrapped.theopentv.com runs on Cloudflare; you don't need them. The example export in `sample/` is made up.
 
 MPL-2.0. Not affiliated with any of the apps named here. This product uses the TMDB API but is not endorsed or certified by TMDB.

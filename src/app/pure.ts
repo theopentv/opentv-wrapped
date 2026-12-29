@@ -1,4 +1,4 @@
-// From the OpenTV app (src/pure.ts): only what this page uses. https://github.com/mahmoodbashar08/opentv
+// From the OpenTV app (src/pure.ts): only what this page uses. https://github.com/theopentv/opentv-app
 export { disambiguatedMovieName, parseCsv } from './tvtime-export';
 
 export function isSimklCsv(head: string): boolean {
