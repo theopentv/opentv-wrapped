@@ -36,7 +36,7 @@ async function make(name: string, bytes: Uint8Array, known?: Record<string, Meta
   const { source, rows } = readExport(name, bytes), now = new Date(), y = yearOf(rows, now);
   if (!y) throw new Unreadable('empty');
   const meta = await lookUp(y, (d, of) => say(`Finding posters, ${d} of ${of}`), known);
-  return { cards: await drawCards(recap(y, meta, now)), year: y.year, source, pictures: meta.size > 0, others: y.others };
+  return { cards: await drawCards(recap(y, meta, now)), year: y.year, source, pictures: meta.size > 0, others: source === 'serializd' ? [] : y.others };
 }
 
 async function open(name: string, bytes: Uint8Array, known?: Record<string, Meta>) {
@@ -50,9 +50,10 @@ async function open(name: string, bytes: Uint8Array, known?: Record<string, Meta
     say('');
     $('start').hidden = true; $('deck').hidden = false;
     $('bars').innerHTML = '<i></i>'.repeat(cards.length + 1);
-    const n = got.others.length;
-    $('years').textContent = n > 1 ? `Your file has ${n} more years.` : n ? `Your file has ${got.others[0]} too.` : 'Want every month too?';
-    $('more').textContent = n > 1 ? `Your file has ${n} more years. See how to get them` : n ? `Your file has ${got.others[0]} too. See how to get it` : 'Every month is in the app. See how';
+    const n = got.others.length, closed = got.source === 'serializd'; // the app can't open this one, so it isn't promised
+    $('same').hidden = closed; $('new').hidden = !closed;
+    $('years').textContent = n > 1 ? `Your file has ${n} more years.` : n ? `Your file has ${got.others[0]} too.` : closed ? 'Next year’s can make itself.' : 'Want every month too?';
+    $('more').textContent = n > 1 ? `Your file has ${n} more years. See how to get them` : n ? `Your file has ${got.others[0]} too. See how to get it` : closed ? 'Next year’s can make itself. See how' : 'Every month is in the app. See how';
     note = known ? 'This is an example, made from an invented Trakt export.' : got.pictures ? '' : 'We couldn’t load the posters right now, so the hours are estimates.';
     show(0);
     scrollTo(0, 0);

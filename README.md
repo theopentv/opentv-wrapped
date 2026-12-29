@@ -2,7 +2,7 @@
 
 **[wrapped.theopentv.com](https://wrapped.theopentv.com)**
 
-Your year in TV and film, as cards you can share. Drop in the export from **Trakt**, **Letterboxd**, **Simkl**, **TV Time**, **IMDb**, **Bingers** or **Sofa Time**. It's free: no VIP, no Pro, no account.
+Your year in TV and film, as cards you can share. Drop in the export from **Trakt**, **Letterboxd**, **Serializd**, **Simkl**, **TV Time**, **IMDb**, **Bingers** or **Sofa Time**. It's free: no VIP, no Pro, no account.
 
 ![The page](public/img/wrapped-share.png)
 
@@ -41,6 +41,7 @@ The whole server is [`server.mjs`](server.mjs) and [`functions/api/wrapped.js`](
 | Trakt | Settings > Data > Export | the ZIP |
 | Letterboxd | Settings > Import & Export > Export your data | the ZIP, or `diary.csv` |
 | Simkl | simkl.com/apps/backup | the ZIP with the JSON file (the CSV only has your last episode of each show) |
+| Serializd | it has no export; the [Serializd Data Extractor](https://chromewebstore.google.com/detail/serializd-data-extractor/kgpimfpfcielkmomoicegfcbaacooein) extension (by Bingeboxd, not us) makes one | `serializd-export.csv` |
 | TV Time | the ZIP it emailed you before it shut down | the ZIP |
 | IMDb | Your ratings > ⋯ > Export | the CSV. Films only, on the day you rated them, the one date IMDb keeps |
 | Bingers | export your data in the app | the ZIP, or `watches.csv` |

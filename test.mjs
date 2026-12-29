@@ -80,6 +80,10 @@ test('Bingers: watches.csv on its own, and a show with only a TMDB id', () => {
   const l = readExport('watches.csv', enc('\uFEFFtype,title,tvdb_id,tmdb_id,season_number,episode_number,first_watched_at,last_watched_at,plays\nepisode,Dark,,70523,1,1,2026-01-05T20:00:00Z,2026-01-09T20:00:00Z,2\nmovie,Heat,,949,,,2026-02-05T20:00:00Z,2026-02-05T20:00:00Z,1\n'));
   const y = yearOf(l.rows, now); assert.equal(l.source, 'bingers'); assert.deepEqual(y.shows.map((s) => [s.id, s.name, s.count]), [['1000070523', 'Dark', 2]]); assert.equal(y.films[0].name, 'Heat');
 });
+test('Serializd, from the Serializd Data Extractor: watches and rewatches, nothing else', () => {
+  const l = readExport('serializd-export.csv', enc('type,media_type,tmdb_id,imdb_id,tvdb_id,title,year,season,episode,watched_at,rating,review,status\nwatch,episode,95396,,,Severance,2022,1,1,2026-01-05T20:00:00Z,,,\nrewatch,episode,95396,,,Severance,2022,1,1,2026-03-05T20:00:00Z,,,\nrating,season,95396,,,Severance,2022,1,,2026-01-06T20:00:00Z,9,,\nwatchlist,show,1396,,,Breaking Bad,2008,,,2026-01-06T20:00:00Z,,,\nreview,episode,95396,,,Severance,2022,1,1,2026-01-06T20:00:00Z,,"Good, very",\n'));
+  const y = yearOf(l.rows, now); assert.equal(l.source, 'serializd'); assert.deepEqual(y.shows.map((s) => [s.id, s.name, s.count]), [['1000095396', 'Severance', 2]]); assert.deepEqual(y.films, []);
+});
 test('Sofa Time: watched, not wanted', () => {
   const l = readExport('sofa.zip', zip({
     'watchedShow_(2026).json': JSON.stringify([{ title: 'Dark', tmdb: 70523, type: 'tv', addedDate: '2026-01-05T00:00:00Z', seasons: [{ number: 1, episodes: [{ number: 1, addedDate: '2026-01-01T20:00:00Z' }] }] }]),

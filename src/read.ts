@@ -6,7 +6,7 @@ import { ratingFromStars } from './app/star-rating';
 import { classifyForeignJson, detectForeignSource, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, simklRows, traktRows, type ForeignRows } from './app/foreign-import';
 import { isSimklCsv, parseCsv } from './app/pure';
 
-export type Source = 'trakt' | 'simkl' | 'letterboxd' | 'tvtime' | 'imdb' | 'bingers' | 'sofatime';
+export type Source = 'trakt' | 'simkl' | 'letterboxd' | 'tvtime' | 'imdb' | 'bingers' | 'sofatime' | 'serializd';
 /** Bingers and Sofa Time can name a show by its TMDB id alone. Rows need one number, so those start here; the lookup takes it off again. */
 export const TMDB_FROM = 1e9;
 /** What went wrong, as a key the page has a sentence for. */
@@ -60,6 +60,7 @@ export function readExport(name: string, bytes: Uint8Array): { source: Source; r
     const t: BingersTables = { library: [], watches: [], ratings: [], lists: [] };
     for (const c of Object.values(csvs)) { const kind = c[0] && bingersTableKind(Object.keys(c[0])); if (kind) t[kind].push(...bingersTable(c)); }
     if (t.watches.length) { const rows = bingersRows(t, byTmdb(bingersTmdbOnlyShows(t).map((s) => s.showId))); if (has(rows)) return { source: 'bingers', rows }; }
+    for (const c of Object.values(csvs)) { const rows = extractor(c); if (rows && has(rows)) return { source: 'serializd', rows }; }
     const imdb = Object.values(csvs).filter((c) => c[0] && isImdbCsv(Object.keys(c[0]))).map(imdbRows);
     if (imdb.length) return { source: 'imdb', rows: { showRows: [], episodeRows: [], movieRows: imdb.flatMap((r) => r.movieRows), movieRatings: imdb.flatMap((r) => r.movieRatings) } };
     // one file out of the ZIP, under whatever name the browser gave it: its columns say which it is
@@ -74,6 +75,14 @@ export function readExport(name: string, bytes: Uint8Array): { source: Source; r
 }
 
 const byTmdb = (ids: number[]) => new Map(ids.map((id) => [id, { tvdbId: TMDB_FROM + id, name: '' }]));
+
+/** Serializd has no export of its own; this is the CSV of the browser extension "Serializd Data Extractor" (by Bingeboxd): one row per thing, shows by TMDB id. */
+function extractor(table: Record<string, string>[]): ForeignRows | null {
+  const cols = Object.keys(table[0] ?? {});
+  if (!['type', 'media_type', 'tmdb_id', 'watched_at'].every((c) => cols.includes(c))) return null;
+  const seen = table.filter((r) => (r.type === 'watch' || r.type === 'rewatch') && r.media_type === 'episode' && +r.tmdb_id! > 0);
+  return { showRows: [], movieRows: [], movieRatings: [], episodeRows: seen.map((r) => ({ s_id: String(TMDB_FROM + +r.tmdb_id!), series_name: r.title ?? '', season_number: r.season ?? '', episode_number: r.episode ?? '', created_at: r.watched_at ?? '' })) };
+}
 
 /** TV Time: the ZIP it emailed, or the browser extension's CSVs. The same rules the app imports by. */
 function tvTime(files: Record<string, Uint8Array>): ForeignRows | null {
