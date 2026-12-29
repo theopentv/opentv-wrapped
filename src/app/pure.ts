@@ -5,6 +5,21 @@ export function isSimklCsv(head: string): boolean {
   return /^\uFEFF?\s*"?SIMKL_ID"?\s*,/i.test(head);
 }
 
+export const EMOTION_NAMES = [
+  'shocked',
+  'frustrated',
+  'sad',
+  'reflective',
+  'touched',
+  'amused',
+  'scared',
+  'bored',
+  'understood',
+  'thrilled',
+  'confused',
+  'tense',
+] as const;
+
 export type BingeReport = {
   /** most episodes watched on any one calendar day */
   biggestDay: number;

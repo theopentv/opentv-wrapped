@@ -17,6 +17,7 @@ h1{font-size:clamp(56px,8.2vw,124px);color:var(--y)}
 .drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .drop:hover,.drop:focus-within{translate:0 3px;box-shadow:0 7px 0 #C79A00}.drop:focus-within{outline:3px solid var(--cream);outline-offset:6px}
 .over .drop{background:var(--pink);box-shadow:0 7px 0 #B52B6E}
+.older{margin-top:28px;font-size:18px;font-weight:600;max-width:28em}.older a{font-weight:800;text-underline-offset:3px}
 .say-it{min-height:1.45em;margin-top:26px!important;font-weight:700;max-width:30em}.say-it.bad{color:#FFC1DC}
 .small{font-size:17px;margin-top:6px!important;max-width:34em}
 .small button{background:none;border:0;padding:0;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -43,3 +44,4 @@ h1{font-size:clamp(56px,8.2vw,124px);color:var(--y)}
 footer{font-size:15px;padding:0 0 50px;display:grid;gap:8px;opacity:.85}
 @media (max-width:860px){.hero{grid-template-columns:1fr;padding-bottom:50px;gap:30px}.fan{height:440px;min-height:0;overflow:visible}dl div{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.say-it:empty{min-height:0;margin-top:0!important}

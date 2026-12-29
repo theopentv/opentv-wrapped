@@ -2,16 +2,16 @@
 import type { ForeignRows } from './app/foreign-import';
 import { bingeReport, watchingType, type WatchingType } from './app/pure';
 
-export type Meta = { poster: string | null; runtime: number | null; seasons?: Record<string, number>; genres: string[] };
+export type Meta = { poster: string | null; runtime: number | null; seasons?: Record<string, number>; genres: string[]; name?: string };
 export type Title = { key: string; id: string; name: string; year: string; count: number };
 export type Play = { key: string; season: string; day: string; hour: number | null; film: boolean };
 export type Year = { year: number; plays: Play[]; shows: Title[]; films: (Title & { stars: number | null; last: string })[]; newShows: number; others: number[] };
 
-/** The day and hour on the reader's own clock; a bare date (the app's parsers write noon for it) stays the day it says. */
+/** The day and hour on the reader's own clock; a date with a space in it is UTC, as TV Time and the app write it; a bare date (the app's parsers write noon for it) stays the day it says. */
 function when(at: string): { day: string; hour: number | null } | null {
   const bare = /^(\d{4}-\d\d-\d\d)(?:[ T](?:00|12):00:00(?:\.0+)?Z?)?$/.exec(at);
   if (bare) return { day: bare[1]!, hour: null };
-  const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(at) ? at : at.replace(' ', 'T'));
+  const d = new Date(/^\S+ \d\d:\d\d(:\d\d(\.\d+)?)?$/.test(at) ? `${at.replace(' ', 'T')}Z` : at);
   if (Number.isNaN(+d) || d.getFullYear() < 1950) return null;
   const p = (n: number) => String(n).padStart(2, '0');
   return { day: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`, hour: d.getHours() };
@@ -86,7 +86,7 @@ export function recap(y: Year, meta: Map<string, Meta>, now: Date): Recap {
     const g = meta.get(p.key)?.genres[0];
     if (g) { tagged += m; genres.set(g, (genres.get(g) ?? 0) + m); }
   }
-  const topShows = y.shows.map((s) => ({ name: s.name, minutes: spent.get(s.key) ?? 0, poster: pic(s.key), episodes: s.count })).sort((a, b) => b.minutes - a.minutes);
+  const topShows = y.shows.map((s) => ({ name: s.name || meta.get(s.key)?.name || '', minutes: spent.get(s.key) ?? 0, poster: pic(s.key), episodes: s.count })).sort((a, b) => b.minutes - a.minutes);
   const b = bingeReport([...perDay].flatMap(([d, n]) => Array<string>(n).fill(d)));
   const g = [...genres].sort((a, c) => c[1] - a[1])[0];
   const timed = y.plays.filter((p) => p.hour != null);

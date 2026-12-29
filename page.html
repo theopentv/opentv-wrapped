@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob: https://image.tmdb.org; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
 <title>Free 2026 Wrapped for Trakt, Letterboxd and Simkl | OpenTV</title>
-<meta name="description" content="Drop your Trakt, Letterboxd or Simkl export and get your 2026 in TV and film as cards you can share. Free: no VIP, no Pro, no account. Your file stays in your browser." />
+<meta name="description" content="Drop your Trakt, Letterboxd or Simkl export and get your 2026 in TV and film as cards you can share. Reads TV Time, IMDb, Bingers and Sofa Time too. Free: no VIP, no Pro, no account. Your file stays in your browser." />
 <link rel="canonical" href="https://wrapped.theopentv.com/" />
 <link rel="icon" href="/favicon.png" />
 <meta property="og:title" content="Your 2026 Wrapped, free. For Trakt, Letterboxd and Simkl" />
@@ -26,12 +26,13 @@
   <section class="w hero" id="start">
     <div class="say">
       <h1>Your 2026 Wrapped, free.</h1>
-      <p>Drop the export from Trakt, Letterboxd or Simkl and see your year. No VIP, no Pro, no account.</p>
+      <p>Drop the export from your tracker and see your year. No VIP, no Pro, no account. Works with Trakt, Letterboxd, Simkl, TV Time, IMDb, Bingers and Sofa Time.</p>
       <label class="drop" id="drop">
         <input type="file" id="file" accept=".zip,.json,.csv,application/zip,application/json,text/csv" />
         <b>Choose your export file</b>
         <span>or drop it here. ZIP, JSON or CSV</span>
       </label>
+      <p class="older">Older years and every single month are free too, in the <a href="#app">OpenTV app</a>.</p>
       <p class="say-it" id="status" role="status" aria-live="polite"></p>
       <p class="small">Your file is read in this browser and never uploaded. <button type="button" id="example">See an example first</button></p>
     </div>
@@ -69,6 +70,10 @@
       <div><dt>Trakt</dt><dd>On trakt.tv open Settings, then Data, then Export. Drop the ZIP here as it is.</dd></div>
       <div><dt>Letterboxd</dt><dd>On letterboxd.com open Settings, then Import &amp; Export, then Export your data. Drop the ZIP here as it is.</dd></div>
       <div><dt>Simkl</dt><dd>Go to simkl.com/apps/backup and download the ZIP with the JSON file. The CSV keeps only your last episode of each show, so it can’t show a year.</dd></div>
+      <div><dt>TV Time</dt><dd>Drop the ZIP TV Time emailed you before it shut down. If it stops in the summer, so does your year here.</dd></div>
+      <div><dt>IMDb</dt><dd>On imdb.com open Your ratings, then the ⋯ menu, then Export. You get your films, on the day you rated them, because that’s the only date IMDb keeps.</dd></div>
+      <div><dt>Bingers</dt><dd>Export your data in the app, then drop the ZIP or just watches.csv.</dd></div>
+      <div><dt>Sofa Time</dt><dd>Export your data in the app, then drop the ZIP as it is.</dd></div>
     </dl>
   </section>
 
@@ -91,7 +96,7 @@
     <details><summary>Which year do I get?</summary><p>2026. If your file has nothing from 2026, you get the latest year it has.</p></details>
   </section>
 </main>
-<footer class="w"><p>© 2026 OpenTV. <a href="https://theopentv.com/">Home</a> <a href="https://theopentv.com/privacy">Privacy</a> <a href="https://github.com/mahmoodbashar08/opentv-wrapped">Code</a></p><p>Not affiliated with Trakt, Letterboxd or Simkl. This page uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p></footer>
+<footer class="w"><p>© 2026 OpenTV. <a href="https://theopentv.com/">Home</a> <a href="https://theopentv.com/privacy">Privacy</a> <a href="https://github.com/mahmoodbashar08/opentv-wrapped">Code</a></p><p>Not affiliated with any of the apps named here. This page uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p></footer>
 <script src="/wrapped.js?v={{v}}" defer></script>
 </body>
 </html>

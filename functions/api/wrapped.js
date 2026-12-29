@@ -1,10 +1,10 @@
-// POST /api/wrapped: the poster, length and genres of ONE title. Body: {"tv":371980} (a TheTVDB id) or {"film":"Sinners","year":"2025"}.
+// POST /api/wrapped: the poster, length and genres of ONE title. Body: {"tv":371980,"name":"Severance"} (a TheTVDB id), {"tmdb":95396} or {"film":"Sinners","year":"2025"}.
 // Keeps nothing: no database, no cache, no log line. The title comes in the body, not the address, so an access log can't hold it either.
 // Needs TMDB_TOKEN (a TMDB "API Read Access Token").
 export async function onRequestPost({ request, env }) {
   let q;
   try { q = JSON.parse((await request.text()).slice(0, 2000)); } catch { q = null; }
-  const tv = q?.tv, film = typeof q?.film === 'string' ? q.film.trim() : '', year = q?.year ?? '';
+  const tmdb = q?.tmdb, tv = tmdb ?? q?.tv, name = typeof q?.name === 'string' ? q.name.trim().slice(0, 200) : '', film = typeof q?.film === 'string' ? q.film.trim() : '', year = q?.year ?? '';
   if (!(tv != null ? /^\d{1,9}$/.test(tv) : film && film.length <= 200 && /^(\d{4})?$/.test(year))) return json({ error: 'bad_request' }, 400);
   const get = async (path) => {
     const r = await fetch(`https://api.themoviedb.org/3/${path}`, { headers: { Authorization: `Bearer ${env.TMDB_TOKEN}` } });
@@ -14,7 +14,12 @@ export async function onRequestPost({ request, env }) {
   };
   try {
     let id;
-    if (tv != null) id = (await get(`find/${tv}?external_source=tvdb_id`))?.tv_results?.[0]?.id;
+    if (tmdb != null) id = tmdb;
+    else if (tv != null) {
+      id = (await get(`find/${tv}?external_source=tvdb_id`))?.tv_results?.[0]?.id;
+      // an id TMDB doesn't know: the show of exactly that name, or none
+      if (!id && name) id = (await get(`search/tv?query=${encodeURIComponent(name)}`))?.results?.find((h) => [h.name, h.original_name].some((t) => t?.toLowerCase() === name.toLowerCase()))?.id;
+    }
     else {
       const find = async (y) => (await get(`search/movie?query=${encodeURIComponent(film)}${y ? `&year=${y}` : ''}`))?.results ?? [];
       let hits = await find(year);
@@ -31,7 +36,7 @@ export async function onRequestPost({ request, env }) {
       const long = (d?.[`season/${n}`]?.episodes ?? []).map((e) => e.runtime).filter(Boolean);
       if (long.length) { seasons[n] = mean(long); all.push(...long); }
     }
-    return json({ poster: d?.poster_path ?? null, runtime: mean(all) || d?.episode_run_time?.[0] || null, seasons, genres: (d?.genres ?? []).map((g) => g.name) });
+    return json({ poster: d?.poster_path ?? null, runtime: mean(all) || d?.episode_run_time?.[0] || null, seasons, name: d?.name, genres: (d?.genres ?? []).map((g) => g.name) });
   } catch {
     return json({ error: 'unavailable' }, 503);
   }

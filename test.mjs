@@ -2,6 +2,7 @@
 process.env.TZ = 'Asia/Baghdad';
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
 const { readExport, yearOf, recap, wantedYear, Unreadable } = await import('./.test/lib.mjs');
+import { strToU8, zipSync } from 'fflate';
 const now = new Date('2026-12-29T15:00:00+03:00'), enc = (s) => new TextEncoder().encode(s);
 const { source, rows } = readExport('trakt-export.zip', readFileSync('sample/trakt-export.zip'));
 const y = yearOf(rows, now);
@@ -57,4 +58,33 @@ test('films only: no show in the year, and the file’s other years are named', 
   const l = readExport('diary.csv', enc('Date,Name,Year,Letterboxd URI,Rating,Rewatch,Tags,Watched Date\n2026-01-02,Heat,1995,https://boxd.it/x,5,,,2026-01-01\n2024-02-02,Ran,1985,https://boxd.it/y,4,,,2024-02-01\n2022-02-02,Ikiru,1952,https://boxd.it/z,4,,,2022-02-01\n'));
   const y = yearOf(l.rows, now), r = recap(y, new Map(), now);
   assert.deepEqual(y.others, [2022, 2024]); assert.deepEqual(r.topShows, []); assert.equal(r.episodes, 0); assert.deepEqual(r.topFilms.map((f) => f.name), ['Heat']);
+});
+const zip = (files) => zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, typeof v === 'string' ? strToU8(v) : v])));
+test('TV Time: both files once, UTC on your own clock, a dropped show stays out, and a ZIP in a ZIP', () => {
+  const files = {
+    'me/tracking-prod-records-v2.csv': 's_id,series_name,season_number,episode_number,created_at\n5,Dark,1,1,2026-01-01 22:30:00\n5,Dark,1,2,2025-12-31 20:00:00\n5,Dark,,,2026-01-01 00:00:00\n',
+    'me/tracking-prod-records.csv': 'type,entity_type,movie_name,movie_year,created_at,series_id,season_number,episode_number\nwatch,episode,,,2026-02-01 10:00:00,5,1,1\nwatch,episode,,,2026-02-02 10:00:00,5,1,3\nwatch,episode,,,2026-02-03 10:00:00,9,1,1\nwatch,movie,Heat,1995,2026-03-01 18:00:00,,,\ntowatch,movie,Ran,1985,2026-03-02 18:00:00,,,\n',
+    'me/user_tv_show_data.csv': 'tv_show_id,tv_show_name\n5,Dark\n', 'me/access_token.csv': 'token\nx\n',
+  };
+  for (const bytes of [zip(files), zip({ 'inner.zip': zip(files) })]) {
+    const l = readExport('x.zip', bytes), r = recap(yearOf(l.rows, now), new Map(), now);
+    assert.equal(l.source, 'tvtime'); assert.equal(r.films, 1);
+    assert.deepEqual([...r.perDay.keys()].sort(), ['2026-01-02', '2026-02-02', '2026-03-01']); // 22:30 UTC is the 2nd in Baghdad
+  }
+});
+test('IMDb: rated films on the day they were rated, the watchlist and shows left out', () => {
+  const l = readExport('ratings.csv', enc('Const,Your Rating,Date Rated,Title,Title Type,Year\ntt1,8,2026-04-02,Heat,Movie,1995\ntt2,9,2026-04-03,Dark,TV Series,2017\ntt3,,,Ran,Movie,1985\n'));
+  const y = yearOf(l.rows, now); assert.equal(l.source, 'imdb'); assert.deepEqual(y.films.map((f) => [f.name, f.stars]), [['Heat', 8]]); assert.deepEqual(y.shows, []);
+});
+test('Bingers: watches.csv on its own, and a show with only a TMDB id', () => {
+  const l = readExport('watches.csv', enc('\uFEFFtype,title,tvdb_id,tmdb_id,season_number,episode_number,first_watched_at,last_watched_at,plays\nepisode,Dark,,70523,1,1,2026-01-05T20:00:00Z,2026-01-09T20:00:00Z,2\nmovie,Heat,,949,,,2026-02-05T20:00:00Z,2026-02-05T20:00:00Z,1\n'));
+  const y = yearOf(l.rows, now); assert.equal(l.source, 'bingers'); assert.deepEqual(y.shows.map((s) => [s.id, s.name, s.count]), [['1000070523', 'Dark', 2]]); assert.equal(y.films[0].name, 'Heat');
+});
+test('Sofa Time: watched, not wanted', () => {
+  const l = readExport('sofa.zip', zip({
+    'watchedShow_(2026).json': JSON.stringify([{ title: 'Dark', tmdb: 70523, type: 'tv', addedDate: '2026-01-05T00:00:00Z', seasons: [{ number: 1, episodes: [{ number: 1, addedDate: '2026-01-01T20:00:00Z' }] }] }]),
+    'watchedMovie_(2026).json': JSON.stringify([{ title: 'Heat', tmdb: 949, type: 'movie', release_date: '1995-12-15T00:00:00Z', addedDate: '2026-04-01T00:00:00Z', rating: 9 }]),
+    'watchlistMovie_(2026).json': JSON.stringify([{ title: 'Ran', tmdb: 11645, type: 'movie', addedDate: '2026-05-01T00:00:00Z' }]),
+  }));
+  const y = yearOf(l.rows, now); assert.equal(l.source, 'sofatime'); assert.equal(y.shows[0].name, 'Dark'); assert.deepEqual(y.films.map((f) => f.name), ['Heat']);
 });

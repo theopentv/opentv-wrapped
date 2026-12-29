@@ -1,5 +1,5 @@
 import { drawCards, type Card } from './cards';
-import { readExport, Unreadable, type Source } from './read';
+import { readExport, TMDB_FROM, Unreadable, type Source } from './read';
 import { recap, yearOf, type Meta, type Year } from './stats';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -7,15 +7,14 @@ const say = (s: string, bad = false) => { $('status').textContent = s; $('status
 const WHY: Record<string, string> = {
   broken: 'That ZIP is damaged. Download the export again and try the new one.',
   simklCsv: 'That’s Simkl’s CSV, which keeps only your last episode of each show. Use the ZIP from simkl.com/apps/backup instead.',
-  tvtime: 'That’s a TV Time export. This page can’t read it, but the OpenTV app can, Wrapped included.',
-  unknown: 'We couldn’t find anything you watched in that file. Use the complete export from Trakt, Letterboxd or Simkl.',
+  unknown: 'We couldn’t find anything you watched in that file. Use the complete export from one of the apps listed below.',
   empty: 'We found your titles, but none of them has a date, so there’s no year to show.',
 };
 
 /** Posters and lengths, the most watched first; past the limit a title counts at the average length. */
 async function lookUp(y: Year, tick: (done: number, of: number) => void, known?: Record<string, Meta>): Promise<Map<string, Meta>> {
   if (known) return new Map(Object.entries(known));
-  const asks = [...y.shows.slice(0, 80).map((s) => [s.key, { tv: s.id }]), ...y.films.slice(0, 120).map((f) => [f.key, { film: f.name.slice(0, 200), year: /^\d{4}$/.test(f.year) ? f.year : '' }])] as [string, object][];
+  const asks = [...y.shows.slice(0, 80).map((s) => [s.key, +s.id >= TMDB_FROM ? { tmdb: String(+s.id - TMDB_FROM) } : { tv: s.id, name: s.name.slice(0, 200) }]), ...y.films.slice(0, 120).map((f) => [f.key, { film: f.name.slice(0, 200), year: /^\d{4}$/.test(f.year) ? f.year : '' }])] as [string, object][];
   const out = new Map<string, Meta>();
   let i = 0, done = 0;
   await Promise.all(Array.from({ length: 8 }, async () => {

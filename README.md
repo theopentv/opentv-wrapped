@@ -2,7 +2,7 @@
 
 **[wrapped.theopentv.com](https://wrapped.theopentv.com)**
 
-Your year in TV and film, as cards you can share. Drop in the export from **Trakt**, **Letterboxd** or **Simkl**. It's free: no VIP, no Pro, no account.
+Your year in TV and film, as cards you can share. Drop in the export from **Trakt**, **Letterboxd**, **Simkl**, **TV Time**, **IMDb**, **Bingers** or **Sofa Time**. It's free: no VIP, no Pro, no account.
 
 ![The page](public/img/wrapped-share.png)
 
@@ -41,6 +41,10 @@ The whole server is [`server.mjs`](server.mjs) and [`functions/api/wrapped.js`](
 | Trakt | Settings > Data > Export | the ZIP |
 | Letterboxd | Settings > Import & Export > Export your data | the ZIP, or `diary.csv` |
 | Simkl | simkl.com/apps/backup | the ZIP with the JSON file (the CSV only has your last episode of each show) |
+| TV Time | the ZIP it emailed you before it shut down | the ZIP |
+| IMDb | Your ratings > ⋯ > Export | the CSV. Films only, on the day you rated them, the one date IMDb keeps |
+| Bingers | export your data in the app | the ZIP, or `watches.csv` |
+| Sofa Time | export your data in the app | the ZIP |
 
 ## Good to know
 
@@ -53,4 +57,4 @@ The whole server is [`server.mjs`](server.mjs) and [`functions/api/wrapped.js`](
 
 `npm ci`, `npm run build`, `npm test`. The parsers in `src/app` come from [the OpenTV app](https://github.com/mahmoodbashar08/opentv), so a fix belongs there too. `worker.mjs` and `wrangler.toml` are how wrapped.theopentv.com runs on Cloudflare; you don't need them. The example export in `sample/` is made up.
 
-MPL-2.0. Not affiliated with Trakt, Letterboxd or Simkl. This product uses the TMDB API but is not endorsed or certified by TMDB.
+MPL-2.0. Not affiliated with any of the apps named here. This product uses the TMDB API but is not endorsed or certified by TMDB.
