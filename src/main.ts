@@ -33,11 +33,11 @@ async function lookUp(y: Year, tick: (done: number, of: number) => void, known?:
 
 let cards: Card[] = [], at = 0, year = 0, busy = false;
 
-async function make(name: string, bytes: Uint8Array, known?: Record<string, Meta>): Promise<{ cards: Card[]; year: number; source: Source; pictures: boolean }> {
+async function make(name: string, bytes: Uint8Array, known?: Record<string, Meta>): Promise<{ cards: Card[]; year: number; source: Source; pictures: boolean; others: number[] }> {
   const { source, rows } = readExport(name, bytes), now = new Date(), y = yearOf(rows, now);
   if (!y) throw new Unreadable('empty');
   const meta = await lookUp(y, (d, of) => say(`Finding posters, ${d} of ${of}`), known);
-  return { cards: await drawCards(recap(y, meta, now)), year: y.year, source, pictures: meta.size > 0 };
+  return { cards: await drawCards(recap(y, meta, now)), year: y.year, source, pictures: meta.size > 0, others: y.others };
 }
 
 async function open(name: string, bytes: Uint8Array, known?: Record<string, Meta>) {
@@ -50,7 +50,10 @@ async function open(name: string, bytes: Uint8Array, known?: Record<string, Meta
     ({ cards, year } = got);
     say('');
     $('start').hidden = true; $('deck').hidden = false;
-    $('bars').innerHTML = cards.map(() => '<i></i>').join('');
+    $('bars').innerHTML = '<i></i>'.repeat(cards.length + 1);
+    const n = got.others.length;
+    $('years').textContent = n > 1 ? `Your file has ${n} more years.` : n ? `Your file has ${got.others[0]} too.` : 'Want every month too?';
+    $('more').textContent = n > 1 ? `Your file has ${n} more years. See how to get them` : n ? `Your file has ${got.others[0]} too. See how to get it` : 'Every month is in the app. See how';
     note = known ? 'This is an example, made from an invented Trakt export.' : got.pictures ? '' : 'We couldn’t load the posters right now, so the hours are estimates.';
     show(0);
     scrollTo(0, 0);
@@ -62,13 +65,17 @@ async function open(name: string, bytes: Uint8Array, known?: Record<string, Meta
 let note = '';
 
 function show(n: number) {
-  at = Math.max(0, Math.min(cards.length - 1, n));
-  const c = cards[at]!.canvas;
-  c.classList.add('in');
-  $('slot').replaceChildren(c);
-  void fileOf(cards[at]!, at); // ready before the tap: Safari only opens its share sheet straight from one
+  at = Math.max(0, Math.min(cards.length, n));
+  const card = cards[at], last = !card;
+  $('invite').hidden = !last; $('stage').hidden = last;
+  for (const id of ['share', 'save', 'more']) $(id).hidden = last;
+  $('back').hidden = !last;
   [...$('bars').children].forEach((b, i) => b.classList.toggle('on', i <= at));
-  $('note').textContent = note;
+  $('note').textContent = last ? '' : note;
+  if (last) { scrollTo(0, 0); return; } // after the last card: the way into the app
+  card.canvas.classList.add('in');
+  $('slot').replaceChildren(card.canvas);
+  void fileOf(card, at); // ready before the tap: Safari only opens its share sheet straight from one
 }
 
 const blob = (c: Card) => new Promise<Blob>((ok, no) => c.canvas.toBlob((b) => (b ? ok(b) : no(new Error('no picture'))), 'image/png'));
@@ -95,6 +102,8 @@ $('share').onclick = async () => give([await fileOf(cards[at]!, at)]);
 $('save').onclick = async () => { download(await fileOf(cards[at]!, at)); $('note').textContent = 'Saved to your downloads.'; };
 $('all').onclick = async () => give(await Promise.all(cards.map(fileOf)));
 $('other').onclick = () => { $('deck').hidden = true; $('start').hidden = false; scrollTo(0, 0); $('file').focus(); };
+$('more').onclick = () => show(cards.length);
+$('back').onclick = () => show(cards.length - 1);
 $('prev').onclick = () => show(at - 1);
 $('next').onclick = () => show(at + 1);
 addEventListener('keydown', (e) => { if ($('deck').hidden) return; if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
@@ -105,8 +114,8 @@ input.onchange = async () => { await take(input.files?.[0]); input.value = ''; }
 addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('over'); });
 addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('over'); });
 addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('over'); if (!$('start').hidden) void take(e.dataTransfer?.files[0]); });
-const example = async () => new Uint8Array(await (await fetch('/wrapped/example.zip')).arrayBuffer());
-const titles = async () => (await (await fetch('/wrapped/example.json')).json()) as Record<string, Meta>; // the example asks the lookup for nothing
+const example = async () => new Uint8Array(await (await fetch('/example.zip')).arrayBuffer());
+const titles = async () => (await (await fetch('/example.json')).json()) as Record<string, Meta>; // the example asks the lookup for nothing
 $('example').onclick = async () => { try { await open('example.zip', await example(), await titles()); } catch { say('The example didn’t load. Try again.', true); } };
 
 // three real cards beside the headline, made by the same code from the example

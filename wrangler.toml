@@ -1,4 +1,16 @@
-# only for the local preview; the real site is deployed from the workspace root
-name = "wrapped-web-local"
-pages_build_output_dir = "site"
+# how wrapped.theopentv.com is published: npm run build && npx wrangler deploy (secret: TMDB_TOKEN)
+name = "opentv-wrapped"
+main = "worker.mjs"
 compatibility_date = "2026-09-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "wrapped.theopentv.com", custom_domain = true }]
+
+[assets]
+directory = "site"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# nothing is logged
+[observability]
+enabled = false

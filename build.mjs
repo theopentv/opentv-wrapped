@@ -7,11 +7,11 @@ if (process.argv[2] === 'test') buildSync({ ...common, entryPoints: ['src/lib.ts
 else {
   const js = buildSync({ ...common, entryPoints: ['src/main.ts'], write: false, format: 'iife', target: ['safari15', 'chrome100', 'firefox100'] }).outputFiles[0].text;
   const v = createHash('md5').update(js).digest('hex').slice(0, 8);
-  mkdirSync('site/wrapped', { recursive: true }); mkdirSync('site/js', { recursive: true });
+  mkdirSync('site', { recursive: true });
   cpSync('public', 'site', { recursive: true });
-  writeFileSync('site/js/wrapped.js', js);
-  writeFileSync('site/wrapped/index.html', readFileSync('page.html', 'utf8').replace('{{css}}', () => readFileSync('style.css', 'utf8')).replace('{{v}}', v));
-  cpSync('sample/trakt-export.zip', 'site/wrapped/example.zip');
-  cpSync('sample/titles.json', 'site/wrapped/example.json');
+  writeFileSync('site/wrapped.js', js);
+  writeFileSync('site/index.html', readFileSync('page.html', 'utf8').replace('{{css}}', () => readFileSync('style.css', 'utf8')).replace('{{v}}', v));
+  cpSync('sample/trakt-export.zip', 'site/example.zip');
+  cpSync('sample/titles.json', 'site/example.json');
   console.log(Math.round(js.length / 1024) + ' KB of script');
 }

@@ -53,3 +53,8 @@ test('the lookup keeps nothing: the title is only in the body, and answers and f
   } finally { Object.assign(console, { log: real.log, error: real.error }); globalThis.fetch = real.fetch; }
   assert.deepEqual(lines, []); assert.equal(onRequestGet, undefined);
 });
+test('films only: no show in the year, and the file’s other years are named', () => {
+  const l = readExport('diary.csv', enc('Date,Name,Year,Letterboxd URI,Rating,Rewatch,Tags,Watched Date\n2026-01-02,Heat,1995,https://boxd.it/x,5,,,2026-01-01\n2024-02-02,Ran,1985,https://boxd.it/y,4,,,2024-02-01\n2022-02-02,Ikiru,1952,https://boxd.it/z,4,,,2022-02-01\n'));
+  const y = yearOf(l.rows, now), r = recap(y, new Map(), now);
+  assert.deepEqual(y.others, [2022, 2024]); assert.deepEqual(r.topShows, []); assert.equal(r.episodes, 0); assert.deepEqual(r.topFilms.map((f) => f.name), ['Heat']);
+});

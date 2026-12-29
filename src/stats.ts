@@ -5,7 +5,7 @@ import { bingeReport, watchingType, type WatchingType } from './app/pure';
 export type Meta = { poster: string | null; runtime: number | null; seasons?: Record<string, number>; genres: string[] };
 export type Title = { key: string; id: string; name: string; year: string; count: number };
 export type Play = { key: string; season: string; day: string; hour: number | null; film: boolean };
-export type Year = { year: number; plays: Play[]; shows: Title[]; films: (Title & { stars: number | null; last: string })[]; newShows: number };
+export type Year = { year: number; plays: Play[]; shows: Title[]; films: (Title & { stars: number | null; last: string })[]; newShows: number; others: number[] };
 
 /** The day and hour on the reader's own clock; a bare date (the app's parsers write noon for it) stays the day it says. */
 function when(at: string): { day: string; hour: number | null } | null {
@@ -54,7 +54,7 @@ export function yearOf(rows: ForeignRows, now: Date): Year | null {
   const ten = new Map(rows.movieRatings.map((r) => [r.name, r.ten]));
   const shows = count(false).sort((a, b) => b.count - a.count);
   const films = count(true).map((f) => ({ ...f, stars: ten.get(f.name) ?? null })).sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0) || b.last.localeCompare(a.last));
-  return { year, plays: plays.map(({ key, season, day, hour, film }) => ({ key, season, day, hour, film })), shows, films, newShows: shows.filter((s) => first.get(s.key)!.startsWith(String(year))).length };
+  return { year, plays: plays.map(({ key, season, day, hour, film }) => ({ key, season, day, hour, film })), shows, films, newShows: shows.filter((s) => first.get(s.key)!.startsWith(String(year))).length, others: [...years].filter((x) => x !== year && x <= now.getFullYear()).sort((a, b) => a - b) };
 }
 
 export type Recap = {

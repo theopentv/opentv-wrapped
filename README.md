@@ -1,5 +1,7 @@
 # OpenTV Wrapped
 
+**[wrapped.theopentv.com](https://wrapped.theopentv.com)**
+
 Your year in TV and film, as cards you can share. Drop in the export from **Trakt**, **Letterboxd** or **Simkl**. It's free: no VIP, no Pro, no account.
 
 ![The page](public/img/wrapped-share.png)
@@ -26,7 +28,7 @@ Nothing.
 - **Your file** is opened by the page in your browser. It is never sent anywhere.
 - **The titles** in the year it shows (up to 80 shows and 120 films) are sent to the server, one request each, to find posters, lengths and genres. The server asks TMDB and forgets. There is no database, no cache and no log line, and the title travels in the request body, so it doesn't end up in an access log either.
 - **The posters** load from TMDB's image server straight into your browser, so TMDB sees those requests.
-- No cookies, no analytics, no local storage.
+- No cookies, no analytics, no local storage. The page's own security policy only lets it talk to its own server and to TMDB's images.
 
 The whole server is [`server.mjs`](server.mjs) and [`functions/api/wrapped.js`](functions/api/wrapped.js), about 80 lines together.
 
@@ -40,12 +42,13 @@ The whole server is [`server.mjs`](server.mjs) and [`functions/api/wrapped.js`](
 
 ## Good to know
 
+- A file with only films gives film cards, and one with only shows gives show cards.
 - Exports don't say how long you watched. An episode counts at its season's average length and a film at its own, so the hours are close, not exact.
 - You get the current year. In January you still get the year that just ended. If your file has nothing from it, you get the latest year it has.
 - Every month and every older year are in the [OpenTV app](https://theopentv.com), free too. It reads the same file.
 
 ## Working on it
 
-`npm ci`, `npm run build`, `npm test`. The parsers in `src/app` come from [the OpenTV app](https://github.com/mahmoodbashar08/opentv), so a fix belongs there too. The example export in `sample/` is made up.
+`npm ci`, `npm run build`, `npm test`. The parsers in `src/app` come from [the OpenTV app](https://github.com/mahmoodbashar08/opentv), so a fix belongs there too. `worker.mjs` and `wrangler.toml` are how wrapped.theopentv.com runs on Cloudflare; you don't need them. The example export in `sample/` is made up.
 
 MPL-2.0. Not affiliated with Trakt, Letterboxd or Simkl. This product uses the TMDB API but is not endorsed or certified by TMDB.

@@ -5,7 +5,7 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { onRequestPost } from './functions/api/wrapped.js';
 const site = fileURLToPath(new URL('./site', import.meta.url)), port = Number(process.env.PORT ?? 8080);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.zip': 'application/zip' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.zip': 'application/zip' };
 if (!process.env.TMDB_TOKEN) console.log('TMDB_TOKEN is not set: the cards still work, without posters and with estimated hours.');
 createServer(async (req, res) => {
   try {
@@ -17,7 +17,6 @@ createServer(async (req, res) => {
       const r = await onRequestPost({ request: { text: async () => body }, env: process.env });
       return res.writeHead(r.status, Object.fromEntries(r.headers)).end(await r.text());
     }
-    if (path === '/') return res.writeHead(302, { location: '/wrapped/' }).end();
     const file = join(site, normalize(path.endsWith('/') ? `${path}index.html` : path));
     const data = file.startsWith(site) ? await readFile(file) : null;
     if (!data) return res.writeHead(404).end();

@@ -78,11 +78,13 @@ export async function drawCards(r: Recap): Promise<Card[]> {
     draw(c);
     if (icon) { c.save(); c.beginPath(); c.roundRect(64, 70, 76, 76, 18); c.clip(); c.drawImage(icon, 64, 70, 76, 76); c.restore(); }
     text(c, 'OpenTV Wrapped', 160, 121, 36, ink, 400, 'left', 800);
-    text(c, 'theopentv.com/wrapped', W - 64, 120, 30, ink, 420, 'right', 700);
+    text(c, 'wrapped.theopentv.com', W - 64, 120, 30, ink, 420, 'right', 700);
     canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', alt);
     cards.push({ id, alt, canvas });
   };
   const H0 = Math.round(r.minutes / 60), what = [r.episodes && plural(r.episodes, 'episode'), r.films && plural(r.films, 'film')].filter(Boolean).join(' and ');
+
+  const mine = `My year in ${r.films ? (r.episodes ? 'TV and film' : 'film') : 'TV'}`;
 
   card('hours', `${r.year}. You watched for ${plural(H0, 'hour')}: ${what}.`, DEEP, CREAM, (c) => {
     disc(c, 230, 190, 400, PINK);
@@ -161,11 +163,11 @@ export async function drawCards(r: Recap): Promise<Card[]> {
     });
   });
 
-  card('share', `${r.year}, my year in TV and film: ${plural(H0, 'hour')} watched. ${TYPES[r.type]}.`, '#0B0A12', CREAM, (c) => {
+  card('share', `${r.year}, ${mine.replace('My', 'my')}: ${plural(H0, 'hour')} watched. ${TYPES[r.type]}.`, '#0B0A12', CREAM, (c) => {
     [[90, 1660, PINK], [930, 1740, MINT], [990, 1870, Y], [160, 1810, '#19D3FF'], [560, 1800, ORANGE], [760, 1640, PINK], [330, 1650, Y]].forEach(([x, y, f], i) => at(c, x as number, y as number, i * 37, () => box(c, -18, -13, 36, 26, 6, f as string)));
     box(c, 80, 220, 920, 1340, 64, Y);
     text(c, String(r.year), 540, 540, 350, INK, 840, 'center');
-    text(c, 'My year in TV and film', 140, 640, 46, INK, 800, 'left', 800);
+    text(c, mine, 140, 640, 46, INK, 800, 'left', 800);
     at(c, 140, 742, -2.5, () => { const s = TYPES[r.type].toUpperCase(); c.font = `900 62px ${FACE}`; if ('letterSpacing' in c) c.letterSpacing = '-2.2px'; const w = c.measureText(s).width; box(c, 0, -66, w + 60, 98, 18, INK); text(c, s, 30, 8, 62, Y, w + 10); });
     const big = text(c, num(H0), 134, 978, 216, INK, 520); text(c, H0 === 1 ? 'hour watched' : 'hours watched', 134 + big.w + 34, 974, 60, INK, 960 - (134 + big.w + 34));
     const shows = r.topShows.slice(0, r.topFilms.length ? 3 : 4), films = r.topFilms.slice(0, shows.length ? 4 - shows.length : 4), all = [...shows.map((s) => ({ ...s, film: false })), ...films.map((f) => ({ ...f, film: true }))];
@@ -174,7 +176,7 @@ export async function drawCards(r: Recap): Promise<Card[]> {
     all.forEach((s, i) => poster(c, pics, s.poster, s.name, 140 + i * 204, 1096, 186, i));
     c.fillStyle = INK; c.fillRect(140, 1414, 800, 6);
     if (icon) { c.save(); c.beginPath(); c.roundRect(140, 1446, 80, 80, 19); c.clip(); c.drawImage(icon, 140, 1446, 80, 80); c.restore(); }
-    text(c, 'Make yours free', 244, 1480, 40, INK, 600); text(c, 'theopentv.com/wrapped', 244, 1520, 32, INK, 600, 'left', 700);
+    text(c, 'Make yours free', 244, 1480, 40, INK, 600); text(c, 'wrapped.theopentv.com', 244, 1520, 32, INK, 600, 'left', 700);
   });
   return cards;
 }
