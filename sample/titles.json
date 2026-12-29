@@ -1,0 +1,331 @@
+{
+ "s403294": {
+  "poster": "/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
+  "runtime": 36,
+  "seasons": {
+   "1": 31,
+   "2": 37,
+   "3": 36,
+   "4": 38,
+   "5": 36
+  },
+  "genres": [
+   "Drama",
+   "Comedy"
+  ]
+ },
+ "s401582": {
+  "poster": "/ca5XiEFgyGsI38QT3wEKa1QVGX.jpg",
+  "runtime": 34,
+  "seasons": {
+   "1": 31,
+   "2": 33,
+   "3": 34,
+   "4": 33,
+   "5": 36
+  },
+  "genres": [
+   "Comedy",
+   "Drama"
+  ]
+ },
+ "s399959": {
+  "poster": "/tvdmO28R440JQVdThrNPrOl5vBm.jpg",
+  "runtime": 36,
+  "seasons": {
+   "1": 32,
+   "2": 34,
+   "3": 37,
+   "4": 37,
+   "5": 38,
+   "6": 38
+  },
+  "genres": [
+   "Comedy",
+   "Mystery",
+   "Crime"
+  ]
+ },
+ "s372264": {
+  "poster": "/AdYr4DjOgXvDUMwu6vEhZy1Rnxk.jpg",
+  "runtime": 47,
+  "seasons": {
+   "1": 48,
+   "2": 47,
+   "3": 45,
+   "4": 46,
+   "5": 45,
+   "6": 51
+  },
+  "genres": [
+   "Crime",
+   "Drama",
+   "Mystery"
+  ]
+ },
+ "s411364": {
+  "poster": "/zEFKMNPBKq6JG7uuDkzTQ9WwErn.jpg",
+  "runtime": 35,
+  "seasons": {
+   "1": 32,
+   "2": 36,
+   "3": 38
+  },
+  "genres": [
+   "Drama",
+   "Comedy"
+  ]
+ },
+ "s448176": {
+  "poster": "/kvFSpESyBZMjaeOJDx7RS3P1jey.jpg",
+  "runtime": 49,
+  "seasons": {
+   "1": 49,
+   "2": 48
+  },
+  "genres": [
+   "Drama"
+  ]
+ },
+ "s334824": {
+  "poster": "/wiiyc3m6HKaQhFBYeuM7ySCNQsG.jpg",
+  "runtime": 57,
+  "seasons": {
+   "1": 50,
+   "2": 57,
+   "3": 64
+  },
+  "genres": [
+   "Crime",
+   "Drama",
+   "Sci-Fi & Fantasy",
+   "Mystery"
+  ]
+ },
+ "s371572": {
+  "poster": "/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg",
+  "runtime": 63,
+  "seasons": {
+   "1": 62,
+   "2": 64,
+   "3": 64
+  },
+  "genres": [
+   "Sci-Fi & Fantasy",
+   "Drama",
+   "Action & Adventure"
+  ]
+ },
+ "s393189": {
+  "poster": "/khZqmwHQicTYoS7Flreb9EddFZC.jpg",
+  "runtime": 51,
+  "seasons": {
+   "1": 49,
+   "2": 53
+  },
+  "genres": [
+   "Sci-Fi & Fantasy",
+   "Action & Adventure",
+   "War & Politics"
+  ]
+ },
+ "s390430": {
+  "poster": "/gbSaK9v1CbcYH1ISgbM7XObD2dW.jpg",
+  "runtime": 63,
+  "seasons": {
+   "1": 60,
+   "2": 63,
+   "3": 65
+  },
+  "genres": [
+   "Comedy",
+   "Drama",
+   "Mystery"
+  ]
+ },
+ "s452595": {
+  "poster": "/o2Oyi3boT100bY5kCP4MBiTeetO.jpg",
+  "runtime": 54,
+  "seasons": {
+   "1": 52,
+   "2": 55
+  },
+  "genres": [
+   "Crime",
+   "Drama",
+   "Mystery"
+  ]
+ },
+ "s454565": {
+  "poster": "/l8RqfhqEk04W5sSOjQ9zeWU1DyM.jpg",
+  "runtime": 52,
+  "seasons": {
+   "1": 52,
+   "2": 53
+  },
+  "genres": [
+   "Crime",
+   "Drama"
+  ]
+ },
+ "s392256": {
+  "poster": "/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg",
+  "runtime": 57,
+  "seasons": {
+   "1": 59,
+   "2": 54
+  },
+  "genres": [
+   "Drama"
+  ]
+ },
+ "s416744": {
+  "poster": "/c15BtJxCXMrISLVmysdsnZUPQft.jpg",
+  "runtime": 58,
+  "seasons": {
+   "1": 60,
+   "2": 55
+  },
+  "genres": [
+   "Action & Adventure",
+   "Sci-Fi & Fantasy",
+   "Drama"
+  ]
+ },
+ "s436457": {
+  "poster": "/z7Nga7Q9IGFWs5OEduY2gGFxnX3.jpg",
+  "runtime": 50,
+  "seasons": {
+   "1": 50
+  },
+  "genres": [
+   "Drama",
+   "Sci-Fi & Fantasy"
+  ]
+ },
+ "fInterstellar|2014": {
+  "poster": "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+  "runtime": 169,
+  "genres": [
+   "Adventure",
+   "Drama",
+   "Science Fiction"
+  ]
+ },
+ "fOne Battle After Another|2025": {
+  "poster": "/lbBWwxBht4JFP5PsuJ5onpMqugW.jpg",
+  "runtime": 162,
+  "genres": [
+   "Thriller",
+   "Crime",
+   "Comedy"
+  ]
+ },
+ "fPerfect Days|2023": {
+  "poster": "/tvUHVSTJV9ITON3oyHaWp7oaAc8.jpg",
+  "runtime": 124,
+  "genres": [
+   "Drama"
+  ]
+ },
+ "fPast Lives|2023": {
+  "poster": "/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
+  "runtime": 106,
+  "genres": [
+   "Drama",
+   "Romance"
+  ]
+ },
+ "fDune: Part Two|2024": {
+  "poster": "/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+  "runtime": 167,
+  "genres": [
+   "Science Fiction",
+   "Adventure"
+  ]
+ },
+ "fHamnet|2025": {
+  "poster": "/vbeyOZm2bvBXcbgPD3v6o94epPX.jpg",
+  "runtime": 125,
+  "genres": [
+   "Drama",
+   "Romance"
+  ]
+ },
+ "fWeapons|2025": {
+  "poster": "/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg",
+  "runtime": 128,
+  "genres": [
+   "Horror",
+   "Mystery"
+  ]
+ },
+ "fSinners|2025": {
+  "poster": "/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg",
+  "runtime": 138,
+  "genres": [
+   "Horror",
+   "Action",
+   "Thriller"
+  ]
+ },
+ "fConclave|2024": {
+  "poster": "/m5x8D0bZ3eKqIVWZ5y7TnZ2oTVg.jpg",
+  "runtime": 120,
+  "genres": [
+   "Drama",
+   "Thriller"
+  ]
+ },
+ "fAnora|2024": {
+  "poster": "/cgXk2tNYhJZLXdBDO5DidAVzQ82.jpg",
+  "runtime": 139,
+  "genres": [
+   "Drama",
+   "Comedy",
+   "Romance"
+  ]
+ },
+ "fThe Brutalist|2024": {
+  "poster": "/vP7Yd6couiAaw9jgMd5cjMRj3hQ.jpg",
+  "runtime": 215,
+  "genres": [
+   "Drama"
+  ]
+ },
+ "fMarty Supreme|2025": {
+  "poster": "/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg",
+  "runtime": 150,
+  "genres": [
+   "Drama",
+   "Thriller"
+  ]
+ },
+ "fSuperman|2025": {
+  "poster": "/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg",
+  "runtime": 130,
+  "genres": [
+   "Science Fiction",
+   "Adventure",
+   "Action"
+  ]
+ },
+ "fFrankenstein|2025": {
+  "poster": "/g4JtvGlQO7DByTI6frUobqvSL3R.jpg",
+  "runtime": 150,
+  "genres": [
+   "Drama",
+   "Fantasy",
+   "Horror"
+  ]
+ },
+ "fBugonia|2025": {
+  "poster": "/rSdOua3wKMEaFWDcKAYWRjXQWOt.jpg",
+  "runtime": 119,
+  "genres": [
+   "Science Fiction",
+   "Thriller",
+   "Comedy"
+  ]
+ }
+}
