@@ -1,0 +1,5 @@
+# no-transform: Cloudflare may not add its analytics script to the page
+/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff

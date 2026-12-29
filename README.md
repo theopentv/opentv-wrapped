@@ -30,6 +30,8 @@ Nothing.
 - **The posters** load from TMDB's image server straight into your browser, so TMDB sees those requests.
 - No cookies, no analytics, no local storage. The page's own security policy only lets it talk to its own server and to TMDB's images.
 
+Our copy at wrapped.theopentv.com runs on Cloudflare with its logs and its analytics switched off. Like any host, Cloudflare still handles the connection itself. If you'd rather not have that either, run your own.
+
 The whole server is [`server.mjs`](server.mjs) and [`functions/api/wrapped.js`](functions/api/wrapped.js), about 80 lines together.
 
 ## Which file
