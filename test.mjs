@@ -109,3 +109,12 @@ test('the count on the server: a day and a number, and nothing else reaches the 
   const r = await ask('POST'); assert.equal(r.status, 204); assert.equal(asked.length, 1);
   assert.deepEqual(asked[0][1], [new Date().toISOString().slice(0, 10)]); assert.equal(r.headers.get('set-cookie'), null);
 });
+test('every language has every word, and the sitemap has its page', async () => {
+  const { LANGS, words, pageOf, fill } = await import('./pages.mjs');
+  const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) && !['one', 'other'].some((f) => f in v) ? keys(v, `${p}${k}.`) : [p + k])).sort();
+  const page = readFileSync('page.html', 'utf8'), map = readFileSync('public/sitemap.xml', 'utf8'), en = keys(words('en'));
+  for (const l of LANGS) {
+    assert.deepEqual(keys(words(l)), en, l); assert.ok(map.includes(`theopentv.com${pageOf(l)}</loc>`), l);
+    assert.doesNotMatch(fill(page, l, { v: '1', css: '' }), /\{\{|undefined/, l);
+  }
+});

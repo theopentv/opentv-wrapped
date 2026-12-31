@@ -4,6 +4,8 @@
 
 Your year in TV and film, as cards you can share. Drop in the export from **Trakt**, **Letterboxd**, **Serializd**, **Simkl**, **TV Time**, **IMDb**, **Bingers** or **Sofa Time**. It's free: no VIP, no Pro, no account.
 
+In English, Arabic, French, Italian, Spanish, Portuguese (Brazil), German, Turkish and Polish. Each language is one file in [`words/`](words); corrections are welcome.
+
 ![The page](public/img/wrapped-share.png)
 
 ## Run it yourself

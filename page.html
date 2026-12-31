@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob: https://image.tmdb.org; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
-<title>Free 2026 Wrapped for TV Time, Trakt and Letterboxd | OpenTV</title>
-<meta name="description" content="Drop your TV Time, Trakt or Letterboxd export and get your 2026 in TV and film as cards you can share. Reads Simkl, Serializd, IMDb, Bingers and Sofa Time too. A free website: nothing to install, no account. Your file stays in your browser." />
-<link rel="canonical" href="https://wrapped.theopentv.com/" />
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}" />
+<link rel="canonical" href="https://wrapped.theopentv.com{{path}}" />
+{{alternates}}
 <link rel="icon" href="/favicon.png" />
-<meta property="og:title" content="Your 2026 Wrapped, free. For TV Time, Trakt and Letterboxd" />
-<meta property="og:description" content="Drop your export, get your year in cards. No VIP, no Pro, no account." />
-<meta property="og:url" content="https://wrapped.theopentv.com/" />
+<meta property="og:title" content="{{ogTitle}}" />
+<meta property="og:description" content="{{ogDesc}}" />
+<meta property="og:url" content="https://wrapped.theopentv.com{{path}}" />
 <meta property="og:image" content="https://wrapped.theopentv.com/img/wrapped-share.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#3A0CA3" />
@@ -18,90 +19,95 @@
 </head>
 <body>
 <header class="w top">
-  <a class="logo" href="https://theopentv.com/"><img src="/img/ot.png" alt="" width="40" height="40" /><span>OpenTV</span></a>
-  <a class="get" href="#app">Get the app</a>
+  <a class="logo" href="https://theopentv.com{{path}}"><img src="/img/ot.png" alt="" width="40" height="40" /><span>OpenTV</span></a>
+  <nav class="lang" aria-label="{{language}}">
+    <a id="mine" hidden></a>
+    <details><summary>{{name}}</summary><div>{{links}}</div></details>
+  </nav>
+  <a class="get" href="#app">{{get}}</a>
 </header>
 
 <main>
   <section class="w hero" id="start">
     <div class="say">
-      <h1>Your 2026 Wrapped, free.</h1>
-      <p>Drop the export from your tracker and see your year. No VIP, no Pro, no account. Works with Trakt, Letterboxd, Serializd, Simkl, TV Time, IMDb, Bingers and Sofa Time.</p>
+      <h1>{{h1}}</h1>
+      <p>{{lead}}</p>
       <label class="drop" id="drop">
         <input type="file" id="file" accept=".zip,.json,.csv,application/zip,application/json,text/csv" />
-        <b>Choose your export file</b>
-        <span>or drop it here. ZIP, JSON or CSV</span>
+        <b>{{choose}}</b>
+        <span>{{orDrop}}</span>
       </label>
-      <p class="older">Older years and every single month are free too, in the <a href="#app">OpenTV app</a>.</p>
+      <p class="older">{{older}}</p>
       <p class="say-it" id="status" role="status" aria-live="polite"></p>
-      <p class="small">Your file is read in this browser and never uploaded. <button type="button" id="example">See an example first</button></p>
+      <p class="small">{{private}} <button type="button" id="example">{{example}}</button></p>
     </div>
     <div class="fan" id="fan" aria-hidden="true"></div>
   </section>
 
-  <section class="deck" id="deck" hidden aria-label="Your Wrapped">
+  <section class="deck" id="deck" hidden aria-label="{{deck}}">
     <div class="bars" id="bars"></div>
-    <div class="stage" id="stage"><button type="button" class="tap prev" id="prev" aria-label="Previous card"></button><div id="slot"></div><button type="button" class="tap next" id="next" aria-label="Next card"></button></div>
+    <div class="stage" id="stage"><button type="button" class="tap prev" id="prev" aria-label="{{prev}}"></button><div id="slot"></div><button type="button" class="tap next" id="next" aria-label="{{next}}"></button></div>
     <div class="invite" id="invite" hidden>
       <div>
         <h2 id="years"></h2>
-        <p id="new" hidden>Mark what you watch in OpenTV and you get a Wrapped every month and every year. The app can’t open this Serializd file yet, so you would start fresh there.</p>
+        <p id="new" hidden>{{fresh}}</p>
         <div id="same">
-        <p>Open the same file in OpenTV and get a Wrapped for every year and every month in it. Then keep going there: mark what you watch, and next year’s Wrapped makes itself.</p>
-        <p class="small">In the app: Settings, then Import your data. On a computer now? Send the file to your phone first.</p>
+        <p>{{same}}</p>
+        <p class="small">{{where}}</p>
         </div>
-        <p>It’s free, with no account and no ads.</p>
-        <p class="stores"><a href="https://apps.apple.com/app/id6787399404"><img src="/img/badge-appstore.svg" alt="Download on the App Store" width="168" height="56" /></a>
-      <a href="https://play.google.com/store/apps/details?id=com.insightfy.opentv"><img src="/img/badge-googleplay.png" alt="Get it on Google Play" width="188" height="56" /></a></p>
+        <p>{{free}}</p>
+        <p class="stores"><a href="https://apps.apple.com/app/id6787399404"><img src="/img/badge-appstore.svg" alt="{{apple}}" width="168" height="56" /></a>
+      <a href="https://play.google.com/store/apps/details?id=com.insightfy.opentv"><img src="/img/badge-googleplay.png" alt="{{google}}" width="188" height="56" /></a></p>
       </div>
-      <img src="/img/app.webp" alt="OpenTV on a phone, choosing a month or a year for Wrapped" width="560" height="1144" />
+      <img src="/img/app.webp" alt="{{phone}}" width="560" height="1144" />
     </div>
     <p class="note" id="note"></p>
     <div class="acts">
-      <button type="button" class="big" id="share">Share this card</button>
-      <button type="button" id="save">Save this card</button>
-      <button type="button" id="all">Save all</button>
-      <button type="button" id="back" hidden>Back to the cards</button>
-      <button type="button" id="other">Another file</button>
+      <button type="button" class="big" id="share">{{share}}</button>
+      <button type="button" id="save">{{save}}</button>
+      <button type="button" id="all">{{all}}</button>
+      <button type="button" id="back" hidden>{{back}}</button>
+      <button type="button" id="other">{{other}}</button>
     </div>
     <button type="button" class="more" id="more"></button>
   </section>
 
   <section class="w how" id="how">
-    <h2>Where is my export?</h2>
+    <h2>{{howH}}</h2>
     <dl>
-      <div><dt>Trakt</dt><dd>On trakt.tv open Settings, then Data, then Export. Drop the ZIP here as it is.</dd></div>
-      <div><dt>Letterboxd</dt><dd>On letterboxd.com open Settings, then Import &amp; Export, then Export your data. Drop the ZIP here as it is.</dd></div>
-      <div><dt>Simkl</dt><dd>Go to simkl.com/apps/backup and download the ZIP with the JSON file. The CSV keeps only your last episode of each show, so it can’t show a year.</dd></div>
-      <div><dt>Serializd</dt><dd>It has no export button. The free Chrome extension <a href="https://chromewebstore.google.com/detail/serializd-data-extractor/kgpimfpfcielkmomoicegfcbaacooein">Serializd Data Extractor</a> makes the file: sign in to Serializd, export, and drop the CSV here. It’s made by Bingeboxd, not by us.</dd></div>
-      <div><dt>TV Time</dt><dd>Drop the ZIP TV Time emailed you before it shut down. If it stops in the summer, so does your year here.</dd></div>
-      <div><dt>IMDb</dt><dd>On imdb.com open Your ratings, then the ⋯ menu, then Export. You get your films, on the day you rated them, because that’s the only date IMDb keeps.</dd></div>
-      <div><dt>Bingers</dt><dd>Export your data in the app, then drop the ZIP or just watches.csv.</dd></div>
-      <div><dt>Sofa Time</dt><dd>Export your data in the app, then drop the ZIP as it is.</dd></div>
+      <div><dt>Trakt</dt><dd>{{trakt}}</dd></div>
+      <div><dt>Letterboxd</dt><dd>{{letterboxd}}</dd></div>
+      <div><dt>Simkl</dt><dd>{{simkl}}</dd></div>
+      <div><dt>Serializd</dt><dd>{{serializd}}</dd></div>
+      <div><dt>TV Time</dt><dd>{{tvtime}}</dd></div>
+      <div><dt>IMDb</dt><dd>{{imdb}}</dd></div>
+      <div><dt>Bingers</dt><dd>{{bingers}}</dd></div>
+      <div><dt>Sofa Time</dt><dd>{{sofatime}}</dd></div>
     </dl>
   </section>
 
   <section class="app" id="app">
     <div class="w">
-      <h2>The rest of it is in the app.</h2>
-      <p>Open the same file in OpenTV and you get the full set of cards, every month, and every older year in your file. It’s free there too. Your history then stays on your own phone, and you can export it whenever you like.</p>
-      <p class="stores"><a href="https://apps.apple.com/app/id6787399404"><img src="/img/badge-appstore.svg" alt="Download on the App Store" width="168" height="56" /></a>
-      <a href="https://play.google.com/store/apps/details?id=com.insightfy.opentv"><img src="/img/badge-googleplay.png" alt="Get it on Google Play" width="188" height="56" /></a></p>
+      <h2>{{appH}}</h2>
+      <p>{{appP}}</p>
+      <p class="stores"><a href="https://apps.apple.com/app/id6787399404"><img src="/img/badge-appstore.svg" alt="{{apple}}" width="168" height="56" /></a>
+      <a href="https://play.google.com/store/apps/details?id=com.insightfy.opentv"><img src="/img/badge-googleplay.png" alt="{{google}}" width="188" height="56" /></a></p>
     </div>
   </section>
 
   <section class="w faq">
-    <h2>Fair questions</h2>
-    <details><summary>Is it really free?</summary><p>Yes. Every card on this page is free to make, save and share, and so is Wrapped in the app. The app has an optional paid plan for other things, like sync between your devices.</p></details>
-    <details><summary>What do you see of my file?</summary><p>Not the file. It’s opened by this page on your own device. To find posters and lengths, the page asks our server about each title, by its name or number. The server passes the question to TMDB and forgets it: no log, no cookies, no analytics. The posters load straight from TMDB.</p></details>
-    <details><summary>Do you count visitors?</summary><p>We count how many Wrappeds are made, just the number for each day. Your browser remembers that it was counted, so it isn’t counted twice. Who you are, what you watched and which app you came from are not part of it.</p></details>
-    <details><summary>Can I check that, or run it myself?</summary><p>Both. <a href="https://github.com/theopentv/opentv-wrapped">The code is public</a> and it runs on your own machine with one Docker command, without us in the middle.</p></details>
-    <details><summary>Are the hours exact?</summary><p>Close. Exports don’t say how long you watched, so each episode counts at its season’s average length and each film at its own.</p></details>
-    <details><summary>I only track films. Does it work?</summary><p>Yes. A file with only films gives you film cards, with no empty TV ones.</p></details>
-    <details><summary>Which year do I get?</summary><p>2026. If your file has nothing from 2026, you get the latest year it has.</p></details>
+    <h2>{{faqH}}</h2>
+    <details><summary>{{q1}}</summary><p>{{a1}}</p></details>
+    <details><summary>{{q2}}</summary><p>{{a2}}</p></details>
+    <details><summary>{{q3}}</summary><p>{{a3}}</p></details>
+    <details><summary>{{q4}}</summary><p>{{a4}}</p></details>
+    <details><summary>{{q5}}</summary><p>{{a5}}</p></details>
+    <details><summary>{{q6}}</summary><p>{{a6}}</p></details>
+    <details><summary>{{q7}}</summary><p>{{a7}}</p></details>
   </section>
 </main>
-<footer class="w"><p>© 2026 OpenTV. <a href="https://theopentv.com/">Home</a> <a href="https://theopentv.com/privacy">Privacy</a> <a href="https://github.com/theopentv/opentv-wrapped">Code</a></p><p>Not affiliated with any of the apps named here. This page uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p></footer>
+<footer class="w"><p>© 2026 OpenTV. <a href="https://theopentv.com{{path}}">{{home}}</a> <a href="https://theopentv.com/privacy">{{privacy}}</a> <a href="https://github.com/theopentv/opentv-wrapped">{{code}}</a></p><p>{{legal}}</p></footer>
+<script type="application/json" id="words">{{words}}</script>
 <script src="/wrapped.js?v={{v}}" defer></script>
 </body>
 </html>

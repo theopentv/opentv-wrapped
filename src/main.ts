@@ -2,15 +2,12 @@ import { countOnce } from './count';
 import { drawCards, type Card } from './cards';
 import { readExport, TMDB_FROM, Unreadable, type Source } from './read';
 import { recap, yearOf, type Meta, type Year } from './stats';
+import { many, num, put, RTL, W } from './words';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const say = (s: string, bad = false) => { $('status').textContent = s; $('status').classList.toggle('bad', bad); };
-const WHY: Record<string, string> = {
-  broken: 'That ZIP is damaged. Download the export again and try the new one.',
-  simklCsv: 'That’s Simkl’s CSV, which keeps only your last episode of each show. Use the ZIP from simkl.com/apps/backup instead.',
-  unknown: 'We couldn’t find anything you watched in that file. Use the complete export from one of the apps listed below.',
-  empty: 'We found your titles, but none of them has a date, so there’s no year to show.',
-};
+const T = W.js;
+const WHY: Record<string, string> = { broken: T.broken, simklCsv: T.simklCsv, unknown: T.unknown, empty: T.empty };
 
 /** Posters and lengths, the most watched first; past the limit a title counts at the average length. */
 async function lookUp(y: Year, tick: (done: number, of: number) => void, known?: Record<string, Meta>): Promise<Map<string, Meta>> {
@@ -36,14 +33,14 @@ let cards: Card[] = [], at = 0, year = 0, busy = false;
 async function make(name: string, bytes: Uint8Array, known?: Record<string, Meta>): Promise<{ cards: Card[]; year: number; source: Source; pictures: boolean; others: number[] }> {
   const { source, rows } = readExport(name, bytes), now = new Date(), y = yearOf(rows, now);
   if (!y) throw new Unreadable('empty');
-  const meta = await lookUp(y, (d, of) => say(`Finding posters, ${d} of ${of}`), known);
+  const meta = await lookUp(y, (d, of) => say(put(T.finding, { d, of })), known);
   return { cards: await drawCards(recap(y, meta, now)), year: y.year, source, pictures: meta.size > 0, others: source === 'serializd' ? [] : y.others };
 }
 
 async function open(name: string, bytes: Uint8Array, known?: Record<string, Meta>) {
   if (busy) return;
   busy = true;
-  say('Reading your file');
+  say(T.reading);
   await new Promise((r) => setTimeout(r, 30)); // the words get on the screen before a big file holds it
   try {
     const got = await make(name, bytes, known);
@@ -53,9 +50,10 @@ async function open(name: string, bytes: Uint8Array, known?: Record<string, Meta
     $('bars').innerHTML = '<i></i>'.repeat(cards.length + 1);
     const n = got.others.length, closed = got.source === 'serializd'; // the app can't open this one, so it isn't promised
     $('same').hidden = closed; $('new').hidden = !closed;
-    $('years').textContent = n > 1 ? `Your file has ${n} more years.` : n ? `Your file has ${got.others[0]} too.` : closed ? 'Next year’s can make itself.' : 'Want every month too?';
-    $('more').textContent = n > 1 ? `Your file has ${n} more years. See how to get them` : n ? `Your file has ${got.others[0]} too. See how to get it` : closed ? 'Next year’s can make itself. See how' : 'Every month is in the app. See how';
-    note = known ? 'This is an example, made from an invented Trakt export.' : got.pictures ? '' : 'We couldn’t load the posters right now, so the hours are estimates.';
+    const more = n > 1 ? many(T.years, n) : n ? put(T.year, { y: got.others[0]! }) : closed ? T.closed : '';
+    $('years').textContent = more || T.want;
+    $('more').textContent = `${more || T.inApp} ${n > 1 ? T.seeThem : n ? T.seeIt : T.see}`;
+    note = known ? T.isExample : got.pictures ? '' : T.noPosters;
     show(0);
     scrollTo(0, 0);
     if (!known) try { void countOnce(location.hostname, localStorage, (u, o) => fetch(u, o)); } catch { /* storage is switched off: not counted */ }
@@ -97,18 +95,18 @@ async function give(files: File[]) {
     try { await navigator.share(data); return; } catch (e) { if ((e as Error).name === 'AbortError') return; }
   }
   for (const f of files) { download(f); await new Promise((r) => setTimeout(r, 250)); }
-  $('note').textContent = files.length > 1 ? `Saved ${files.length} pictures to your downloads.` : 'Saved to your downloads.';
+  $('note').textContent = files.length > 1 ? put(T.savedAll, { n: num(files.length) }) : T.saved;
 }
 
 $('share').onclick = async () => give([await fileOf(cards[at]!, at)]);
-$('save').onclick = async () => { download(await fileOf(cards[at]!, at)); $('note').textContent = 'Saved to your downloads.'; };
+$('save').onclick = async () => { download(await fileOf(cards[at]!, at)); $('note').textContent = T.saved; };
 $('all').onclick = async () => give(await Promise.all(cards.map(fileOf)));
 $('other').onclick = () => { $('deck').hidden = true; $('start').hidden = false; scrollTo(0, 0); $('file').focus(); };
 $('more').onclick = () => show(cards.length);
 $('back').onclick = () => show(cards.length - 1);
 $('prev').onclick = () => show(at - 1);
 $('next').onclick = () => show(at + 1);
-addEventListener('keydown', (e) => { if ($('deck').hidden) return; if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+addEventListener('keydown', (e) => { if ($('deck').hidden) return; const step = RTL ? -1 : 1; if (e.key === 'ArrowRight') show(at + step); if (e.key === 'ArrowLeft') show(at - step); });
 
 const input = $<HTMLInputElement>('file');
 const take = async (f?: File | null) => { if (f) await open(f.name, new Uint8Array(await f.arrayBuffer())); };
@@ -118,7 +116,7 @@ addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.class
 addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('over'); if (!$('start').hidden) void take(e.dataTransfer?.files[0]); });
 const example = async () => new Uint8Array(await (await fetch('/example.zip')).arrayBuffer());
 const titles = async () => (await (await fetch('/example.json')).json()) as Record<string, Meta>; // the example asks the lookup for nothing
-$('example').onclick = async () => { try { await open('example.zip', await example(), await titles()); } catch { say('The example didn’t load. Try again.', true); } };
+$('example').onclick = async () => { try { await open('example.zip', await example(), await titles()); } catch { say(T.exampleFailed, true); } };
 
 // three real cards beside the headline, made by the same code from the example
 void (async () => {
@@ -128,3 +126,7 @@ void (async () => {
     $('fan').replaceChildren(pick('shows'), pick('days'), pick('share'));
   } catch { /* the page works without them */ }
 })();
+
+// somebody whose browser speaks another of our languages gets one button to it, in that language; nobody is sent anywhere
+const mine = (navigator.languages ?? []).map((l) => l.toLowerCase().split('-')[0]!).map((l) => [...document.querySelectorAll<HTMLAnchorElement>('.lang div a')].find((a) => a.lang.toLowerCase().split('-')[0] === l)).find(Boolean);
+if (mine && !mine.hasAttribute('aria-current')) { const a = $<HTMLAnchorElement>('mine'); a.href = mine.href; a.lang = mine.lang; a.textContent = mine.textContent; a.hidden = false; }
